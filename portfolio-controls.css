@@ -1,0 +1,52 @@
+/* Skills shortcut and return control share the warm glass palette. */
+#skills .practice-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  background: #2b2022;
+  border: 1px solid var(--edge, #65424a);
+  border-radius: 8px;
+  color: #f8e8e4;
+  font-size: 14px;
+  font-weight: 700;
+}
+#skills .practice-link:hover, #skills .practice-link:focus-visible { border-color: #ff6974; }
+.practice-scan { display: flex; gap: 3px; align-items: center; flex: 0 0 auto; }
+.practice-scan i { width: 3px; height: 12px; background: #ff6974; border-radius: 2px; opacity: .7; }
+.practice-arrow { color: #ff8a99; }
+@media (prefers-reduced-motion: no-preference) {
+  .practice-link:is(:hover, :focus-visible) .practice-scan i {
+    animation: practice-scan 720ms cubic-bezier(.22,1,.36,1) 1;
+  }
+  .practice-link .practice-scan i:nth-child(2) { animation-delay: 80ms; }
+  .practice-link .practice-scan i:nth-child(3) { animation-delay: 160ms; }
+}
+@keyframes practice-scan {
+  0%, 100% { transform: scaleY(1); opacity: .7; }
+  55% { transform: scaleY(.45); opacity: 1; }
+}
+.scroll-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge, #65424a);
+  border-radius: 12px;
+  background: rgb(36 25 27 / 94%);
+  backdrop-filter: blur(12px);
+  color: #f8e8e4;
+  font-size: 14px;
+  text-decoration: none;
+}
+.scroll-top[hidden] { display: none; }
+.scroll-top span { color: #ff8a99; font-size: 18px; }
+.scroll-top:hover, .scroll-top:focus-visible { border-color: #ff6974; }
