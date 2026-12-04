@@ -486,6 +486,7 @@ body > .site-header {
 /* Previews sit beside the project summaries, above the full-width stack row. */
 #work .projects-balanced > article {
   grid-template-columns: minmax(0, 1fr) minmax(74px, 34%);
+  grid-template-rows: auto 1fr auto;
   column-gap: clamp(10px, 2vw, 20px);
   row-gap: 8px;
 }
@@ -496,15 +497,20 @@ body > .site-header {
   overflow-wrap: anywhere;
 }
 
-#work .project-summary { grid-area: 2 / 1; min-width: 0; }
+#work .project-summary {
+  grid-area: 2 / 1;
+  min-width: 0;
+  min-height: clamp(72px, 8vw, 108px);
+}
 #work .project-summary h3 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 7px; }
 #work .project-summary p { line-height: 1.55; }
 
 #work .project-preview {
-  grid-area: 2 / 2;
-  align-self: center;
+  position: absolute;
+  grid-area: 2 / 2 / 3 / 3;
+  inset: 0 auto auto 0;
   width: 100%;
-  height: clamp(56px, 6.5vw, 84px);
+  height: 100%;
   object-fit: cover;
   object-position: left top;
   border: 1px solid #61404a;
@@ -513,6 +519,7 @@ body > .site-header {
 
 #work .projects-balanced > article > .tech {
   grid-area: 3 / 1 / 4 / -1;
+  min-width: 0;
   margin-top: 6px;
 }
 

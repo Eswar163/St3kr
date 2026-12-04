@@ -1,28 +1,36 @@
 const projects = {
   comply: {
     title: 'ComplyGeM',
-    label: '01 / EVIDENCE ENGINEERING',
+    label: '03 / EVIDENCE ENGINEERING',
     image: 'comply',
     url: 'https://github.com/Eswar163/ComplyGem',
     body: '<p>I worked on ComplyGeM for Smart India Hackathon 2026 to make tender compliance reviews easier to check against the original documents.</p><h4>How it works</h4><p>The prototype reads tender and bidder PDFs, extracts requirements, and uses TF-IDF to retrieve relevant passages. Rules then compare numbers, dates, counts, and required documents against those requirements.</p><h4>What the reviewer sees</h4><p>Each result includes its supporting passage. Reviewers can inspect the source and generate a printable compliance report.</p><h4>Stack and limitations</h4><p>Python, FastAPI, SQLite, and TF-IDF. GST and PAN verification are simulated, scanned PDFs need OCR, and optional model-assisted extraction requires an API key.</p>'
   },
   phishing: {
     title: 'StrikerAI',
-    label: '02 / EMAIL SECURITY',
+    label: '04 / EMAIL SECURITY',
     image: 'phishing',
     body: '<p>I built StrikerAI to help an analyst triage suspicious emails and links and understand the evidence behind a risk score.</p><h4>How it works</h4><p>The Flask app accepts email text and supported uploads, including .eml, .txt, and PDF files. It combines pattern matching with Groq model analysis and can enrich the review with VirusTotal lookups.</p><h4>What the analyst sees</h4><p>The report groups suspicious indicators, extracted entities, recommendations, and the overall risk score so the analyst can decide what to investigate next.</p><h4>Stack and limitations</h4><p>Python, Flask, Groq, and VirusTotal. The two services require separate API keys. The report supports analyst review and should be checked against the underlying evidence.</p>',
     url: 'https://github.com/Eswar163/AI-Email-Phishing-Analyser'
   },
   clone: {
     title: 'CloneGuard',
-    label: '03 / DARK WEB RESEARCH',
+    label: '01 / DARK WEB RESEARCH',
     image: 'clone',
     body: '<p>I built CloneGuard to explore whether structural similarity can help surface possible copies of .onion sites.</p><h4>How it works</h4><p>The tool retrieves pages through Tor, extracts structural features with BeautifulSoup, and compares the resulting fingerprints. The Flask dashboard brings the matches together for review.</p><h4>What the reviewer sees</h4><p>The dashboard surfaces candidate matches and preserves detection history. HTML and JSON reports support follow-up review.</p><h4>Stack and limitations</h4><p>Python, Flask, Tor, and BeautifulSoup. Pages must be reachable for comparison, and similar layouts require human review before calling a site a clone.</p>',
     url: 'https://github.com/Eswar163/CloneGaurd'
   },
+  cardio: {
+    title: 'CardioPredict-ML',
+    label: '02 / MACHINE LEARNING',
+    image: 'cardio',
+    imageAlt: 'CardioPredict-ML deployed demo showing a sample result',
+    url: 'https://github.com/Eswar163/CardioPredict-ML',
+    body: '<p>I built CardioPredict-ML to show how a trained classification model can run inside a web app. The demo takes 11 profile inputs and runs predictions in the browser.</p><h4>How it works</h4><p>I trained a logistic regression model in Python. Categorical features are one-hot encoded, and numeric values use their original units.</p><h4>Evaluation</h4><p>The model correctly classified 164 of 184 profiles in a held-out test set, or 89.13% accuracy. This is an educational demo, and its model score is not a medical diagnosis.</p><a class="text-link" href="https://eswar163.github.io/CardioPredict-ML/" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>'
+  },
   yara: {
     title: 'YARA Malware Detector',
-    label: '04 / THREAT HUNTING',
+    label: '05 / THREAT HUNTING',
     image: 'yara',
     body: '<p>I wrote a YARA rule set and Python scanner to practise identifying suspicious file patterns and reviewing matches.</p><h4>How it works</h4><p>The scanner applies custom rules to files and records which rule matched each sample. The repository includes test samples and maps rules to relevant MITRE ATT&CK techniques.</p><h4>What the analyst sees</h4><p>Text and JSON reports capture matching rule names and scan totals for review or further analysis.</p><h4>Stack and limitations</h4><p>Python and YARA. Findings depend on the loaded rules and tested files. A match warrants investigation, and files can still be suspicious when no rule matches.</p>',
     url: 'https://github.com/Eswar163/YARA-Malware-Detector'
@@ -48,7 +56,7 @@ const achievements=[
 ];
 const dialog=document.querySelector('#detail-dialog');
 let previousFocus;
-function openDetail(item,label){previousFocus=document.activeElement;document.querySelector('#dialog-label').textContent=label||item.label;document.querySelector('#dialog-content').innerHTML=`<h2>${item.title}</h2>${item.image && item.label ? `<img class="project-detail-image" src="assets/projects/${item.image}-repo.webp" alt="${item.title} on GitHub" width="590" height="325">` : ''}${item.body}${item.url?`<a class="text-link" href="${item.url}" target="_blank" rel="noopener noreferrer">View source on GitHub <span>↗</span></a>`:''}`;dialog.showModal();document.body.style.overflow='hidden';document.querySelector('#close-dialog').focus();}
+function openDetail(item,label){previousFocus=document.activeElement;document.querySelector('#dialog-label').textContent=label||item.label;document.querySelector('#dialog-content').innerHTML=`<h2>${item.title}</h2>${item.image && item.label ? `<img class="project-detail-image" src="assets/projects/${item.image}-repo.webp" alt="${item.imageAlt || item.title + ' on GitHub'}" width="590" height="325">` : ''}${item.body}${item.url?`<a class="text-link" href="${item.url}" target="_blank" rel="noopener noreferrer">View source on GitHub <span>↗</span></a>`:''}`;dialog.showModal();document.body.style.overflow='hidden';document.querySelector('#close-dialog').focus();}
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>openDetail(projects[button.dataset.project])));
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
